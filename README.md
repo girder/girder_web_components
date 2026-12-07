@@ -151,6 +151,21 @@ app.mount('#app')
 
 > **Note:** You must use the mdi icon pack. Icon packs cannot be mixed.
 
+#### Vuetify 4
+
+Girder web components targets Vuetify 4 but keeps the Vuetify 3 look by default:
+
+- Buttons and tabs stay uppercase through a `VBtn` default (`defaults.VBtn.class: 'text-uppercase'`).
+  Pass `vuetifyConfig: {defaults: {VBtn: {class: ''}}}` to get plain Vuetify 4 buttons.
+- [`src/plugins/vuetifyCompat.css`](./src/plugins/vuetifyCompat.css) restores the Vuetify 3 button
+  letter-spacing, card/alert title typography, and the list/heading spacing reset. Its rules live in
+  Vuetify's `vuetify-core.reset` and `vuetify-overrides` cascade layers, so your own styles still win.
+
+Vuetify 4 always uses [CSS cascade layers](https://vuetifyjs.com/en/styles/layers/), and their order is
+fixed by whichever stylesheet declares them first. The library imports `vuetify/styles/layers` first for
+this reason. If your application imports Vuetify components before `@girder/components`, add
+`import 'vuetify/styles/layers'` as the first import of your entry file, as [`demo/main.js`](./demo/main.js) does.
+
 ### Other installation methods
 
 It's not necessary to install Girder web components yourself, you can import the pre-built bundle.

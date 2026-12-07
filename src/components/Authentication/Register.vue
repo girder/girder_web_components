@@ -95,7 +95,7 @@ export default {
 
 <template>
   <div class="register-widget">
-    <v-container>
+    <v-container fluid>
       <v-alert
         v-for="err in alerts.errors"
         :key="err"

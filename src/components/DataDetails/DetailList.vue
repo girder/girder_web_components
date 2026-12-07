@@ -6,7 +6,7 @@
   >
     <div
       v-if="!!title"
-      class="text-subtitle-1 font-weight-bold"
+      class="text-body-large font-weight-bold"
     >
       {{ title }}
     </div>

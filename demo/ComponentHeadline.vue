@@ -23,7 +23,7 @@
 
 <template>
   <div class="mt-4">
-    <div class="text-h6 mono">
+    <div class="text-title-large mono">
       {{ title }}
       <v-btn
         :href="repoBase + link"

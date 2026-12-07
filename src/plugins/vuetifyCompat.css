@@ -1,0 +1,59 @@
+/*
+ * Vuetify 3 look-and-feel compatibility for Vuetify 4.
+ */
+
+/*
+ * Vuetify 4 removed the global `* { padding: 0; margin: 0 }` reset, so elements such as the
+ * <ul> rendered by VBreadcrumbs picked up browser-default margins. This is the selective spacing
+ * reset recommended by the upgrade guide; it sits in the lowest-priority layer so any component
+ * or application style still wins.
+ * https://vuetifyjs.com/en/getting-started/upgrade-guide/#css-reset
+ */
+@layer vuetify-core.reset {
+  ul, ol, figure, details, summary {
+    padding: 0;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6, p {
+    margin: 0;
+  }
+}
+
+/*
+ * Vuetify 4 moved buttons to Material Design 3 typography: no uppercase and a much tighter
+ * letter-spacing (0.0071em instead of 0.0893em). vuetifyConfig.js restores the uppercase through
+ * a VBtn `text-uppercase` default; this restores the matching Vuetify 3 spacing on those buttons.
+ * Drop the VBtn default class to get plain Vuetify 4 buttons.
+ *
+ * Kept in the `vuetify-overrides` layer so application styles (unlayered) still take priority.
+ * https://vuetifyjs.com/en/getting-started/upgrade-guide/#layers
+ */
+@layer vuetify-overrides {
+  .v-btn.text-uppercase {
+    letter-spacing: calc(1.25em / 14); /* Vuetify 3: 0.0892857143em */
+    text-indent: calc(1.25em / 14);
+  }
+}
+
+/*
+ * Vuetify 4 also moved a few component titles used by these components to MD3 typography
+ * (e.g. card titles went from 20px/500 to 22px/400). Restore the Vuetify 3 values.
+ * https://vuetifyjs.com/en/getting-started/typography-migration/
+ */
+@layer vuetify-overrides {
+  .v-card-title,
+  .v-alert-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.0125em;
+  }
+
+  .v-card .v-card-title {
+    line-height: 1.6;
+  }
+
+  .v-list-item-title {
+    letter-spacing: 0.0094em;
+  }
+}

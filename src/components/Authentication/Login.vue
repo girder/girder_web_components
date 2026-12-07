@@ -126,7 +126,7 @@ export default {
 
 <template>
   <div class="login-widget">
-    <v-container>
+    <v-container fluid>
       <v-alert
         v-if="!!alerts.error"
         type="error"

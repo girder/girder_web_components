@@ -1,5 +1,6 @@
 import '@mdi/font/css/materialdesignicons.css';
 import 'vuetify/styles';
+import './vuetifyCompat.css';
 import { merge } from 'lodash';
 import girderVuetifyConfig from './vuetifyConfig';
 

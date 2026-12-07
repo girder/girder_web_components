@@ -26,7 +26,7 @@
     :link="!!props.href"
     @click="onClick"
   >
-    <v-list-item-title class="text-subtitle-1">
+    <v-list-item-title class="text-body-large">
       {{ props.title }}
     </v-list-item-title>
   </v-list-item>

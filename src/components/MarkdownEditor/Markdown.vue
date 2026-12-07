@@ -27,6 +27,14 @@ export default {
 </template>
 
 <style lang="scss">
+// Vuetify 4 dropped its global `* { margin: 0; padding: 0 }` reset. Keep rendered markdown
+// spaced as it was under Vuetify 3. :where() keeps specificity at zero so the rules below win.
+// https://vuetifyjs.com/en/getting-started/upgrade-guide/#css-reset
+.g-md-viewer :where(*) {
+  margin: 0;
+  padding: 0;
+}
+
 .g-md-viewer ul {
   padding-left: 20px;
 }

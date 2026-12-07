@@ -309,7 +309,7 @@ export default {
     </v-card-item>
     <div
       v-if="details && details.description"
-      class="px-4 text-subtitle-1 font-weight-bold"
+      class="px-4 text-body-large font-weight-bold"
     >
       Description
     </div>
@@ -330,10 +330,10 @@ export default {
     >
       <template #row="props">
         <div class="d-flex justify-space-between align-center">
-          <div class="text-body-2 font-weight-bold">
+          <div class="text-body-medium font-weight-bold">
             {{ props.datum.key }}
           </div>
-          <div class="text-body-2 font-weight-light">
+          <div class="text-body-medium font-weight-light">
             {{ props.datum.value }}
           </div>
         </div>

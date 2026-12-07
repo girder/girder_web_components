@@ -5,11 +5,21 @@
  */
 
 import { mdi } from 'vuetify/iconsets/mdi';
-import colors from 'vuetify/lib/util/colors';
+import colors from 'vuetify/util/colors';
 import { GoogleIcon, MicrosoftIcon } from '@/icons/';
 
 export default {
+  defaults: {
+    // Vuetify 4 removed the default uppercase text-transform on buttons (and tabs, which
+    // render a VBtn). Restore it to keep the Vuetify 3 look; vuetifyCompat.css restores the
+    // matching letter-spacing for these buttons.
+    // https://vuetifyjs.com/en/getting-started/upgrade-guide/#vbtn-text-transform
+    VBtn: {
+      class: 'text-uppercase',
+    },
+  },
   theme : {
+    // Set explicitly: Vuetify 4 changed the default theme from 'light' to 'system'.
     defaultTheme: 'dark',
     themes: {
       light: {

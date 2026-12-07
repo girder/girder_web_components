@@ -24,7 +24,10 @@ export default {
 </script>
 
 <template>
-  <v-container class="oauth-widget">
+  <v-container
+    fluid
+    class="oauth-widget"
+  >
     <v-btn
       v-for="provider in providers"
       :key="provider.id"
