@@ -5,6 +5,7 @@
   "scripts": {
     "serve": "vite",
     "build": "vite build",
+    "prepare": "vite build",
     "test:unit": "jest",
     "build:demo": "BUILD_DEMO=true vite build",
     "lint": "eslint . --ext .js,.vue --max-warnings=0",
