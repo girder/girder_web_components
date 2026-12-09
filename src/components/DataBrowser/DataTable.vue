@@ -171,6 +171,7 @@ export default {
         >
           <span
             :class="getItemClass(props.item)"
+            class="text-container"
           >
             <v-icon
               :color="props.isSelected(props.internalItem) ? 'accent' : undefined"
@@ -210,6 +211,28 @@ export default {
 <style scoped lang="scss">
 .data-table-widget {
   cursor: default;
+
+  :deep(.select-cursor) {
+    opacity: 0.8;
+
+    &:hover {
+      opacity: 1;
+      cursor: pointer;
+    }
+  }
+
+  // Vertically centre the item icon with the name (Vuetify 4 icons sit on the baseline).
+  :deep(.text-container) {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  // Separator between the row checkbox and the item name (as in Vuetify 2).
+  :deep(tbody td:first-child .v-checkbox) {
+    margin: 0 10px;
+    border-right: 1.5px solid gray;
+  }
 
   :deep(.v-data-table__progress .v-progress-linear) {
     position: absolute;

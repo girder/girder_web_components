@@ -34,6 +34,12 @@
     letter-spacing: calc(1.25em / 14); /* Vuetify 3: 0.0892857143em */
     text-indent: calc(1.25em / 14);
   }
+
+  /* Vuetify 4 buttons are pill-shaped; Vuetify 3 used 4px corners. Icon buttons stay round, and
+   * a `rounded-*` class (utilities layer) still wins. */
+  .v-btn:not(.v-btn--icon) {
+    border-radius: 4px;
+  }
 }
 
 /*
