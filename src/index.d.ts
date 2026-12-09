@@ -108,6 +108,8 @@ export const GirderSearch: DefineComponent
 export const GirderUpsertFolder: DefineComponent
 
 
+export function legacyGirderParamsSerializer(params: Record<string, unknown>): string
+
 export class RestClient {
   constructor(params: GirderRestClientParams)
 
