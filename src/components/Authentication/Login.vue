@@ -64,7 +64,7 @@ export default {
     };
 
     const login = async () => {
-      const valid = await loginForm.value.validate();
+      const { valid } = await loginForm.value.validate();
       if (!valid) {return;}
 
       alerts.value.error = "";
