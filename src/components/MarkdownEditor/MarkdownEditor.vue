@@ -43,7 +43,7 @@ export default {
           :label="label"
           :placeholder="placeholder"
           hide-details="hide-details"
-          filled="filled"
+          variant="outlined"
           single-line="single-line"
           @change="$emit('changed', $event)"
         />

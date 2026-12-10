@@ -135,11 +135,6 @@ export default {
           color="accent"
           @update:model-value="toggleSelectAll(topProps)"
         />
-        <v-divider
-          v-if="selectable"
-          class="ma-3"
-          vertical
-        />
         <slot name="header" />
       </div>
     </template>
@@ -229,8 +224,14 @@ export default {
   }
 
   // Separator between the row checkbox and the item name (as in Vuetify 2).
-  :deep(tbody td:first-child .v-checkbox) {
-    margin: 0 10px;
+  // The header checkbox shares this rule so the separators line up vertically.
+  :deep(tbody td:first-child .v-checkbox),
+  :deep(.data-table-header .v-checkbox) {
+    flex: 0 0 auto;
+    width: 40px;
+    margin: 0 12px 0 0;
+    padding-right: 12px;
+    box-sizing: content-box;
     border-right: 1.5px solid gray;
   }
 

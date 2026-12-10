@@ -129,8 +129,7 @@ export default {
         <v-text-field
           v-model="folderName"
           label="Folder Name"
-          variant="solo-filled"
-          flat
+          variant="outlined"
         />
         <girder-markdown-editor
           v-model="folderDescription"
