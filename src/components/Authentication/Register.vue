@@ -40,7 +40,8 @@ export default {
 
     // ---- Methods ----
     const register = async () => {
-      if (form.value.validate()) {
+      const { valid } = await form.value.validate();
+      if (!valid) {
         return;
       }
 
