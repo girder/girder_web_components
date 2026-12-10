@@ -245,6 +245,7 @@ export default {
     height: 56px;
     display: flex;
     flex-direction: row;
+    flex-wrap: nowrap;
     align-items: center;
     background-color: rgb(var(--v-theme-surface-light));
   }

@@ -220,14 +220,12 @@ export default {
         <slot name="headerwidget" />
         <v-btn
           v-if="shouldShowNewFolder"
-          v-tooltip="{text: 'New folder', location: 'bottom'}"
-          icon
+          class="text-none flex-grow-0 flex-shrink-0"
+          color="primary"
           variant="text"
+          prepend-icon="$folderNew"
         >
-          <v-icon
-            color="primary"
-            icon="$folderNew"
-          />
+          New folder
           <v-dialog
             v-model="newFolderDialog"
             activator="parent"
@@ -244,14 +242,12 @@ export default {
         </v-btn>
         <v-btn
           v-if="shouldShowUpload"
-          v-tooltip="{text: 'Upload files', location: 'bottom'}"
-          icon
+          class="text-none flex-grow-0 flex-shrink-0"
+          color="primary"
           variant="text"
+          prepend-icon="$fileNew"
         >
-          <v-icon
-            color="primary"
-            icon="$fileNew"
-          />
+          Upload files
           <v-dialog
             v-model="uploaderDialog"
             activator="parent"
